@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+    container_name: autonovel-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend-data:/app/data
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: autonovel-frontend
+    ports:
+      - "3010:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend-data:
